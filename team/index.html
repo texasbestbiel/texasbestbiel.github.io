@@ -65,6 +65,9 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
 .confirm[hidden],.view[hidden],[hidden]{display:none!important}
 .row{display:flex;gap:10px} .row .btn{margin-top:10px}
 .small{font-size:.92rem;color:var(--muted)}
+.counts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cnt{font:inherit;font-family:var(--display);font-size:1.6rem;padding:10px 0;border-radius:12px;border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.cnt.on{border-color:var(--green);background:var(--green);color:#fff}
 </style>
 </head>
 <body>
@@ -96,7 +99,7 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
       <div><b id="s-cards">–</b><span>Karten</span></div>
       <div><b id="s-today">–</b><span>Stempel heute</span></div>
       <div><b id="s-7d">–</b><span>7 Tage</span></div>
-      <div><b id="s-rew">–</b><span>Belohnungen</span></div>
+      <div><b id="s-rew">–</b><span>Gratis-Burritos</span></div>
     </div>
   </section>
 
@@ -120,8 +123,14 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
       <div class="dots" id="k-dots"></div>
       <div class="small" id="k-meta"></div>
     </div>
+    <div id="k-countbox">
+      <label>Wie viele Burritos gekauft?</label>
+      <div class="counts" role="radiogroup" aria-label="Anzahl Burritos">
+        <button type="button" class="cnt on" data-n="1" aria-pressed="true">1</button><button type="button" class="cnt" data-n="2" aria-pressed="false">2</button><button type="button" class="cnt" data-n="3" aria-pressed="false">3</button><button type="button" class="cnt" data-n="4" aria-pressed="false">4</button><button type="button" class="cnt" data-n="5" aria-pressed="false">5</button>
+      </div>
+    </div>
     <button class="btn big green" type="button" id="k-stamp">+1 Stempel geben</button>
-    <button class="btn big gold" type="button" id="k-redeem" hidden>Belohnung einlösen (2 Pacos Mexicana oder 1 Burrito M)</button>
+    <button class="btn big gold" type="button" id="k-redeem" hidden>Gratis-Burrito M einlösen</button>
     <p class="ok" id="k-ok" role="status"></p>
     <p class="err" id="k-err" role="alert"></p>
     <div class="row">
@@ -133,7 +142,7 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
       <div class="row"><button class="btn" type="button" id="k-yes">Ja</button><button class="btn ghost" type="button" id="k-no">Nein</button></div>
     </div>
   </section>
-  <p class="small" style="color:#c9cede;text-align:center;max-width:520px;margin:0 auto">Regel: 1 Stempel pro Einkauf ab CHF 10. Dieselbe Karte kann frühestens nach 2 Minuten wieder gestempelt werden. Belohnung bei 10 Stempeln: 2 Pacos Mexicana oder 1 Burrito M nach Wahl. Freunde werben: Wird ein geworbener Freund zum ersten Mal gestempelt, bekommt die empfehlende Karte automatisch 1 Bonus-Stempel (max. 5 pro Monat).</p>
+  <p class="small" style="color:#c9cede;text-align:center;max-width:520px;margin:0 auto">Regel: 1 Stempel pro gekauftem Burrito. Bei 10 Stempeln gibt es 1 Burrito M gratis. Dieselbe Karte kann frühestens nach 2 Minuten wieder gestempelt werden, darum bei mehreren Burritos die Anzahl wählen. Freunde werben: Wird ein geworbener Freund zum ersten Mal gestempelt, bekommt die empfehlende Karte automatisch 1 Bonus-Stempel (max. 5 pro Monat).</p>
 </div>
 
 <script src="../lib/jsQR.js"></script>
@@ -148,7 +157,8 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
   var MSG = {
     not_staff: 'Dieses Konto darf nicht stempeln.',
     card_not_found: 'Diese Karte gibt es nicht.',
-    card_full: 'Die Karte ist voll. Zuerst die Belohnung einlösen.',
+    card_full: 'Die Karte ist voll. Zuerst den Gratis-Burrito einlösen.',
+    bad_count: 'Bitte 1 bis 5 Burritos wählen.',
     too_soon: 'Diese Karte wurde gerade erst gestempelt. Zweiter Stempel frühestens nach 2 Minuten.',
     not_full: 'Die Karte hat noch keine 10 Stempel.',
     no_stamps: 'Auf der Karte ist kein Stempel zum Zurücknehmen.',
@@ -194,9 +204,10 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
     $('k-count').textContent = n; $('k-goal').textContent = goal;
     var dots = $('k-dots'); dots.textContent = '';
     for (var i = 0; i < goal; i++) { var d = document.createElement('i'); d.className = (i < n ? 'on' : '') + (i === goal - 1 ? ' last' : ''); dots.appendChild(d); }
-    $('k-meta').textContent = (c.referred ? 'Von einem Freund empfohlen · ' : '') + (c.friends ? c.friends + ' Freunde geworben · ' : '') + (c.rewards_redeemed ? c.rewards_redeemed + '× Belohnung eingelöst · ' : '') + (c.last_stamp_at ? 'Letzter Stempel: ' + new Date(c.last_stamp_at).toLocaleString('de-CH', { dateStyle: 'short', timeStyle: 'short' }) : 'Noch kein Stempel');
+    $('k-meta').textContent = (c.referred ? 'Von einem Freund empfohlen · ' : '') + (c.friends ? c.friends + ' Freunde geworben · ' : '') + (c.rewards_redeemed ? c.rewards_redeemed + '× Gratis-Burrito eingelöst · ' : '') + (c.last_stamp_at ? 'Letzter Stempel: ' + new Date(c.last_stamp_at).toLocaleString('de-CH', { dateStyle: 'short', timeStyle: 'short' }) : 'Noch kein Stempel');
     $('k-strip').className = 'strip ' + (full ? 'full' : 'go');
-    $('k-stamp').hidden = full; $('k-redeem').hidden = !full;
+    $('k-stamp').hidden = full; $('k-countbox').hidden = full; $('k-redeem').hidden = !full;
+    setCount(1);
     $('b-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function openCard(id) {
@@ -211,7 +222,8 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
     if (!current) return;
     $('k-ok').textContent = ''; $('k-err').textContent = '';
     ['k-stamp', 'k-redeem', 'k-undo'].forEach(function (b) { $(b).disabled = true; });
-    rpc(name, { p_id: current.id }).then(function (d) {
+    var args = { p_id: current.id }; if (name === 'add_stamp') args.p_count = count;
+    rpc(name, args).then(function (d) {
       var r = (d || [])[0] || {};
       current.stamps = r.stamps; current.rewards_redeemed = r.rewards_redeemed;
       if (name === 'add_stamp') current.last_stamp_at = new Date().toISOString();
@@ -224,15 +236,30 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
   $('k-yes').addEventListener('click', function () { $('k-confirm').hidden = true; if (pending) pending(); pending = null; });
   $('k-no').addEventListener('click', function () { $('k-confirm').hidden = true; pending = null; });
   $('k-stamp').addEventListener('click', function () {
-    act('add_stamp', function (r) { return r.stamps >= r.goal ? '✓ Stempel gegeben. Die Karte ist voll: beim nächsten Besuch gibt es 2 Pacos Mexicana oder 1 Burrito M.' : '✓ Stempel gegeben (' + r.stamps + '/' + r.goal + ').'; });
+    var want = count;
+    act('add_stamp', function (r) {
+      var txt = '✓ ' + r.added + ' Stempel gegeben (' + r.stamps + '/' + r.goal + ').';
+      if (r.added < want) txt += ' Die Karte ist jetzt voll, ' + (want - r.added) + ' Stempel ' + (want - r.added === 1 ? 'passte' : 'passten') + ' nicht mehr drauf. Zuerst den Gratis-Burrito einlösen, dann die restlichen Stempel geben.';
+      else if (r.stamps >= r.goal) txt += ' Die Karte ist voll: Beim nächsten Besuch gibt es 1 Burrito M gratis.';
+      return txt;
+    });
   });
   $('k-redeem').addEventListener('click', function () {
-    ask('Belohnung jetzt einlösen (2 Pacos Mexicana oder 1 Burrito M nach Wahl)? Die Karte beginnt danach wieder bei 0.', function () { act('redeem_reward', function () { return '✓ Belohnung eingelöst. Die Karte beginnt wieder bei 0.'; }); });
+    ask('Gratis-Burrito M jetzt einlösen? Die Karte beginnt danach wieder bei 0.', function () { act('redeem_reward', function () { return '✓ Gratis-Burrito eingelöst. Die Karte beginnt wieder bei 0.'; }); });
   });
   $('k-undo').addEventListener('click', function () {
     ask('Den letzten Stempel dieser Karte zurücknehmen?', function () { act('undo_stamp', function (r) { return '✓ Stempel zurückgenommen (' + r.stamps + '/' + r.goal + ').'; }); });
   });
   $('k-close').addEventListener('click', function () { closeCard(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* Anzahl Burritos */
+  var count = 1;
+  function setCount(n) {
+    count = n;
+    document.querySelectorAll('.cnt').forEach(function (b) { var on = +b.getAttribute('data-n') === n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    $('k-stamp').textContent = '+' + n + ' Stempel geben';
+  }
+  document.querySelectorAll('.cnt').forEach(function (b) { b.addEventListener('click', function () { setCount(+b.getAttribute('data-n')); }); });
 
   /* Suche über Karten-Nr. */
   $('f-find').addEventListener('submit', function (ev) {
