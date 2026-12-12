@@ -1,8 +1,8 @@
 /* Verbindung zur Datenbank (Supabase). Der "publishable/anon key" ist für Websites gedacht und darf öffentlich sein.
    Den "secret/service_role key" niemals hier eintragen. */
 window.TB_CONFIG = {
-  supabaseUrl: '__SUPABASE_URL__',
-  supabaseKey: '__SUPABASE_KEY__',
+  supabaseUrl: 'https://hjcjazvuummyjdyovfbu.supabase.co',
+  supabaseKey: 'sb_publishable_CrHT0HC5c8hUWtaJPeLe4g_idU1s8fe',
   goal: 10,
   rules: {
     de: '1 Stempel pro Einkauf ab CHF 10. Bei 10 Stempeln gibt es 1 Paco nach Wahl gratis.',
