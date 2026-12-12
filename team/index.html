@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Texas Best Team</title>
+<meta name="theme-color" content="#1b2238">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TB Stempel">
+<link rel="apple-touch-icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: a counter tool for the till. Dark ink frame, one big action at a time, state shown as a coloured strip. */
+  color-scheme: light;
+  --red:#a41c18; --red-hot:#c9302c; --ink:#1b2238; --screen:#fbf9f5; --muted:#5b6275; --line:#d6d1c6; --gold:#e08a2e; --green:#3d8c5c;
+  --display:"Anton", Impact, "Arial Narrow", sans-serif;
+  --label:"Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body:"Barlow", "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:var(--ink);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;padding:0 12px 40px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:0 auto;padding:12px 0;color:#fff}
+.top b{font-family:var(--display);font-weight:400;font-size:1.5rem;text-transform:uppercase;letter-spacing:.02em}
+.top b span{color:var(--red-hot)}
+.link{font:inherit;font-family:var(--label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:none;border:0;color:#fff;cursor:pointer;padding:6px}
+.box{max-width:520px;margin:0 auto 14px;background:var(--screen);border-radius:16px;padding:20px 18px}
+h1,h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1;margin:0 0 12px;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.5rem}
+label{display:block;font-family:var(--label);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:10px 0 4px}
+input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.btn{display:block;width:100%;margin-top:12px;font-family:var(--label);font-weight:600;font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--red-hot);border:0;border-radius:14px;padding:16px 18px;cursor:pointer}
+.btn.big{font-size:1.5rem;padding:22px}
+.btn.green{background:var(--green)} .btn.gold{background:var(--gold);color:var(--ink)}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--ink);font-size:1rem;padding:11px}
+.btn:disabled{opacity:.55;cursor:default}
+.err{color:var(--red);font-weight:600;margin:10px 0 0}
+.err:empty{display:none}
+.ok{color:var(--green);font-weight:600;margin:10px 0 0}
+.ok:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.stats div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 4px}
+.stats b{display:block;font-family:var(--display);font-weight:400;font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{font-family:var(--label);font-weight:600;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.scan{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:1;margin-top:12px}
+.scan video{width:100%;height:100%;object-fit:cover;display:block}
+.scan::after{content:"";position:absolute;inset:18%;border:4px solid rgba(255,255,255,.85);border-radius:18px}
+.strip{border-left:8px solid var(--line);padding-left:12px;margin-bottom:12px}
+.strip.full{border-color:var(--gold)} .strip.go{border-color:var(--green)}
+.who{font-family:var(--label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.big-count{font-family:var(--display);font-size:3rem;line-height:1}
+.big-count small{font-family:var(--label);font-weight:600;font-size:1.1rem;color:var(--muted);letter-spacing:.08em}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:10px 0 4px}
+.dots i{aspect-ratio:1;border-radius:50%;border:2px solid var(--line)}
+.dots i.on{background:var(--red-hot);border-color:var(--red-hot)}
+.dots i.on.last{background:var(--gold);border-color:var(--gold)}
+.list{list-style:none;margin:10px 0 0;padding:0}
+.list button{display:flex;justify-content:space-between;width:100%;font:inherit;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:6px;cursor:pointer;color:var(--ink)}
+.confirm{background:#fff3e6;border:2px solid var(--gold);border-radius:12px;padding:12px;margin-top:12px}
+.confirm[hidden],.view[hidden],[hidden]{display:none!important}
+.row{display:flex;gap:10px} .row .btn{margin-top:10px}
+.small{font-size:.92rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><b>Texas Best <span>Team</span></b><button class="link" type="button" id="logout" hidden>Abmelden</button></header>
+
+<section class="box view" id="v-loading"><p class="small">Wird geladen …</p></section>
+
+<section class="box view" id="v-login" hidden>
+  <h1>Anmelden</h1>
+  <p class="small">Nur für das Team von Texas Best. Mit dem Team-Konto anmelden.</p>
+  <form id="f-login">
+    <label for="l-mail">E-Mail</label>
+    <input id="l-mail" type="email" autocomplete="username" required>
+    <label for="l-pass">Passwort</label>
+    <input id="l-pass" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit" id="l-btn">Anmelden</button>
+  </form>
+  <p class="err" id="l-err" role="alert"></p>
+</section>
+
+<section class="box view" id="v-nostaff" hidden>
+  <h1>Kein Zugriff</h1>
+  <p>Dieses Konto ist nicht als Team-Konto freigeschaltet. Bitte die Geschäftsleitung, es freizuschalten.</p>
+</section>
+
+<div class="view" id="v-main" hidden>
+  <section class="box">
+    <div class="stats">
+      <div><b id="s-cards">–</b><span>Karten</span></div>
+      <div><b id="s-today">–</b><span>Stempel heute</span></div>
+      <div><b id="s-7d">–</b><span>7 Tage</span></div>
+      <div><b id="s-rew">–</b><span>Gratis-Pacos</span></div>
+    </div>
+  </section>
+
+  <section class="box" id="b-scan">
+    <button class="btn big" type="button" id="scan-start">Karte scannen</button>
+    <div class="scan" id="scan-box" hidden><video id="video" playsinline muted></video></div>
+    <button class="btn ghost" type="button" id="scan-stop" hidden>Abbrechen</button>
+    <p class="err" id="scan-err" role="alert"></p>
+    <form id="f-find" style="margin-top:16px">
+      <label for="find-no">Oder Karten-Nr. eintippen (8 Zeichen)</label>
+      <div class="row"><input id="find-no" type="text" inputmode="text" autocomplete="off" maxlength="12" placeholder="z. B. 1A2B3C4D"><button class="btn ghost" type="submit" style="width:auto;margin-top:0">Suchen</button></div>
+    </form>
+    <ul class="list" id="find-list"></ul>
+    <p class="err" id="find-err" role="alert"></p>
+  </section>
+
+  <section class="box" id="b-card" hidden>
+    <div class="strip" id="k-strip">
+      <div class="who" id="k-who"></div>
+      <div class="big-count"><span id="k-count">0</span> <small>/ <span id="k-goal">10</span> STEMPEL</small></div>
+      <div class="dots" id="k-dots"></div>
+      <div class="small" id="k-meta"></div>
+    </div>
+    <button class="btn big green" type="button" id="k-stamp">+1 Stempel geben</button>
+    <button class="btn big gold" type="button" id="k-redeem" hidden>Gratis-Paco einlösen</button>
+    <p class="ok" id="k-ok" role="status"></p>
+    <p class="err" id="k-err" role="alert"></p>
+    <div class="row">
+      <button class="btn ghost" type="button" id="k-undo">Letzten Stempel zurücknehmen</button>
+      <button class="btn ghost" type="button" id="k-close">Nächste Karte</button>
+    </div>
+    <div class="confirm" id="k-confirm" hidden>
+      <p id="k-confirm-text"></p>
+      <div class="row"><button class="btn" type="button" id="k-yes">Ja</button><button class="btn ghost" type="button" id="k-no">Nein</button></div>
+    </div>
+  </section>
+  <p class="small" style="color:#c9cede;text-align:center;max-width:520px;margin:0 auto">Regel: 1 Stempel pro Einkauf ab CHF 10. Dieselbe Karte kann frühestens nach 2 Minuten wieder gestempelt werden.</p>
+</div>
+
+<script src="../lib/jsQR.js"></script>
+<script src="../lib/supabase.js"></script>
+<script src="../stempelkarte/config.js"></script>
+<script>
+(function () {
+  var C = window.TB_CONFIG, $ = function (id) { return document.getElementById(id); };
+  var db = window.supabase.createClient(C.supabaseUrl, C.supabaseKey);
+  var current = null, stream = null, scanning = false, pending = null;
+  var UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+  var MSG = {
+    not_staff: 'Dieses Konto darf nicht stempeln.',
+    card_not_found: 'Diese Karte gibt es nicht.',
+    card_full: 'Die Karte ist voll. Zuerst den Gratis-Paco einlösen.',
+    too_soon: 'Diese Karte wurde gerade erst gestempelt. Zweiter Stempel frühestens nach 2 Minuten.',
+    not_full: 'Die Karte hat noch keine 10 Stempel.',
+    no_stamps: 'Auf der Karte ist kein Stempel zum Zurücknehmen.',
+    prefix_too_short: 'Bitte mindestens 6 Zeichen der Karten-Nr. eingeben.'
+  };
+  function errText(e) {
+    var m = (e && (e.message || e.error_description)) || '';
+    for (var k in MSG) if (m.indexOf(k) !== -1) return MSG[k];
+    if (/Invalid login credentials/i.test(m)) return 'E-Mail oder Passwort stimmt nicht.';
+    return 'Etwas ist schiefgelaufen. Bitte nochmals versuchen. ' + (m ? '(' + m + ')' : '');
+  }
+  function show(id) { ['v-loading', 'v-login', 'v-nostaff', 'v-main'].forEach(function (v) { $(v).hidden = v !== id; }); $('logout').hidden = id === 'v-login' || id === 'v-loading'; }
+  function rpc(name, args) { return db.rpc(name, args).then(function (r) { if (r.error) throw r.error; return r.data; }); }
+
+  /* Anmeldung */
+  function afterLogin() {
+    return rpc('am_staff').then(function (ok) {
+      if (!ok) { show('v-nostaff'); return; }
+      show('v-main'); stats();
+    }).catch(function (e) { $('l-err').textContent = errText(e); show('v-login'); });
+  }
+  $('f-login').addEventListener('submit', function (ev) {
+    ev.preventDefault(); $('l-btn').disabled = true; $('l-err').textContent = '';
+    db.auth.signInWithPassword({ email: $('l-mail').value.trim(), password: $('l-pass').value }).then(function (r) {
+      if (r.error) throw r.error; $('l-pass').value = ''; return afterLogin();
+    }).catch(function (e) { $('l-err').textContent = errText(e); }).then(function () { $('l-btn').disabled = false; });
+  });
+  $('logout').addEventListener('click', function () { stopScan(); db.auth.signOut().then(function () { closeCard(); show('v-login'); }); });
+
+  function stats() {
+    rpc('staff_stats').then(function (d) {
+      var s = (d || [])[0] || {};
+      $('s-cards').textContent = s.cards ?? '–'; $('s-today').textContent = s.stamps_today ?? '–';
+      $('s-7d').textContent = s.stamps_7d ?? '–'; $('s-rew').textContent = s.rewards_total ?? '–';
+    }).catch(function () {});
+  }
+
+  /* Karte anzeigen */
+  function showCard(c) {
+    current = c; $('b-card').hidden = false; $('k-ok').textContent = ''; $('k-err').textContent = ''; $('k-confirm').hidden = true;
+    var goal = c.goal || C.goal, n = c.stamps, full = n >= goal;
+    $('k-who').textContent = (c.name || 'Ohne Namen') + ' · Nr. ' + c.id.replace(/-/g, '').slice(0, 8).toUpperCase();
+    $('k-count').textContent = n; $('k-goal').textContent = goal;
+    var dots = $('k-dots'); dots.textContent = '';
+    for (var i = 0; i < goal; i++) { var d = document.createElement('i'); d.className = (i < n ? 'on' : '') + (i === goal - 1 ? ' last' : ''); dots.appendChild(d); }
+    $('k-meta').textContent = (c.rewards_redeemed ? c.rewards_redeemed + '× Gratis-Paco eingelöst · ' : '') + (c.last_stamp_at ? 'Letzter Stempel: ' + new Date(c.last_stamp_at).toLocaleString('de-CH', { dateStyle: 'short', timeStyle: 'short' }) : 'Noch kein Stempel');
+    $('k-strip').className = 'strip ' + (full ? 'full' : 'go');
+    $('k-stamp').hidden = full; $('k-redeem').hidden = !full;
+    $('b-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function openCard(id) {
+    $('scan-err').textContent = ''; $('find-err').textContent = '';
+    return rpc('staff_card', { p_id: id }).then(function (d) {
+      var c = (d || [])[0]; if (!c) { $('scan-err').textContent = MSG.card_not_found; return; }
+      showCard(c);
+    }).catch(function (e) { $('scan-err').textContent = errText(e); });
+  }
+  function closeCard() { current = null; $('b-card').hidden = true; $('find-list').textContent = ''; $('find-no').value = ''; }
+  function act(name, okText) {
+    if (!current) return;
+    $('k-ok').textContent = ''; $('k-err').textContent = '';
+    ['k-stamp', 'k-redeem', 'k-undo'].forEach(function (b) { $(b).disabled = true; });
+    rpc(name, { p_id: current.id }).then(function (d) {
+      var r = (d || [])[0] || {};
+      current.stamps = r.stamps; current.rewards_redeemed = r.rewards_redeemed;
+      if (name === 'add_stamp') current.last_stamp_at = new Date().toISOString();
+      showCard(current); $('k-ok').textContent = okText(r); stats();
+      if (navigator.vibrate) try { navigator.vibrate(80); } catch (e) {}
+    }).catch(function (e) { $('k-err').textContent = errText(e); })
+      .then(function () { ['k-stamp', 'k-redeem', 'k-undo'].forEach(function (b) { $(b).disabled = false; }); });
+  }
+  function ask(text, fn) { pending = fn; $('k-confirm-text').textContent = text; $('k-confirm').hidden = false; }
+  $('k-yes').addEventListener('click', function () { $('k-confirm').hidden = true; if (pending) pending(); pending = null; });
+  $('k-no').addEventListener('click', function () { $('k-confirm').hidden = true; pending = null; });
+  $('k-stamp').addEventListener('click', function () {
+    act('add_stamp', function (r) { return r.stamps >= r.goal ? '✓ Stempel gegeben. Die Karte ist voll: beim nächsten Besuch gibt es den Gratis-Paco.' : '✓ Stempel gegeben (' + r.stamps + '/' + r.goal + ').'; });
+  });
+  $('k-redeem').addEventListener('click', function () {
+    ask('Gratis-Paco jetzt einlösen? Die Karte beginnt danach wieder bei 0.', function () { act('redeem_reward', function () { return '✓ Gratis-Paco eingelöst. Die Karte beginnt wieder bei 0.'; }); });
+  });
+  $('k-undo').addEventListener('click', function () {
+    ask('Den letzten Stempel dieser Karte zurücknehmen?', function () { act('undo_stamp', function (r) { return '✓ Stempel zurückgenommen (' + r.stamps + '/' + r.goal + ').'; }); });
+  });
+  $('k-close').addEventListener('click', function () { closeCard(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* Suche über Karten-Nr. */
+  $('f-find').addEventListener('submit', function (ev) {
+    ev.preventDefault(); $('find-err').textContent = ''; $('find-list').textContent = '';
+    rpc('find_card', { p_prefix: $('find-no').value }).then(function (d) {
+      if (!d || !d.length) { $('find-err').textContent = 'Keine Karte mit dieser Nummer gefunden.'; return; }
+      if (d.length === 1) { showCard(d[0]); return; }
+      d.forEach(function (c) {
+        var li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button'; b.textContent = (c.name || 'Ohne Namen') + ' · ' + c.id.replace(/-/g, '').slice(0, 8).toUpperCase() + ' · ' + c.stamps + '/' + c.goal;
+        b.addEventListener('click', function () { showCard(c); });
+        li.appendChild(b); $('find-list').appendChild(li);
+      });
+    }).catch(function (e) { $('find-err').textContent = errText(e); });
+  });
+
+  /* QR-Scanner */
+  var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+  function stopScan() {
+    scanning = false;
+    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    $('scan-box').hidden = true; $('scan-stop').hidden = true; $('scan-start').hidden = false;
+  }
+  function tick() {
+    if (!scanning) return;
+    var v = $('video');
+    if (v.readyState >= 2 && v.videoWidth) {
+      var w = 480, h = Math.round(v.videoHeight * w / v.videoWidth);
+      canvas.width = w; canvas.height = h; ctx.drawImage(v, 0, 0, w, h);
+      var code = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
+      if (code && code.data) {
+        var m = code.data.match(UUID);
+        if (/^TBCARD:/i.test(code.data) && m) { stopScan(); openCard(m[0].toLowerCase()); return; }
+        $('scan-err').textContent = 'Das ist kein Code einer Texas-Best-Stempelkarte.';
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  $('scan-start').addEventListener('click', function () {
+    $('scan-err').textContent = ''; closeCard();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('scan-err').textContent = 'Dieser Browser kann die Kamera nicht öffnen. Bitte die Karten-Nr. eintippen.'; return; }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then(function (s) {
+      stream = s; var v = $('video'); v.srcObject = s; v.play();
+      $('scan-box').hidden = false; $('scan-stop').hidden = false; $('scan-start').hidden = true;
+      scanning = true; requestAnimationFrame(tick);
+    }).catch(function () { $('scan-err').textContent = 'Kein Zugriff auf die Kamera. Bitte in den Einstellungen erlauben oder die Karten-Nr. eintippen.'; });
+  });
+  $('scan-stop').addEventListener('click', stopScan);
+
+  /* Start */
+  db.auth.getSession().then(function (r) { if (r.data && r.data.session) afterLogin(); else show('v-login'); }).catch(function () { show('v-login'); });
+})();
+</script>
+</body>
+</html>

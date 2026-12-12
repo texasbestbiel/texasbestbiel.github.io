@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Best Stempelkarte</title>
+<meta name="description" content="Die digitale Stempelkarte von Texas Best in Biel/Bienne. Stempel sammeln, Paco gratis.">
+<meta name="theme-color" content="#a41c18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Texas Best">
+<link rel="apple-touch-icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: one white menu-board card on the red Texas Best wall, stamps as a 5×2 grid of round seals. */
+  color-scheme: light;
+  --red:#a41c18; --red-hot:#c9302c; --ink:#1b2238; --screen:#fbf9f5; --muted:#5b6275; --line:#d6d1c6; --gold:#e08a2e; --green:#3d8c5c;
+  --display:"Anton", Impact, "Arial Narrow", sans-serif;
+  --label:"Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body:"Barlow", "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#c2241f 0%,var(--red) 60%);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;padding:0 14px 40px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:460px;margin:0 auto;padding:12px 0}
+.top a{color:#fff;font-family:var(--label);font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.lang{display:flex;border:2px solid #fff;border-radius:6px;overflow:hidden}
+.lang button{font:inherit;font-family:var(--label);font-weight:600;letter-spacing:.1em;background:none;color:#fff;border:0;padding:3px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--red)}
+.logo{display:block;width:min(78%,320px);margin:6px auto 18px;mix-blend-mode:lighten}
+.card{max-width:460px;margin:0 auto;background:var(--screen);border:7px solid var(--ink);border-radius:18px;padding:22px 20px 24px;text-align:center}
+h1{font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1;text-transform:uppercase;margin:0 0 6px;text-wrap:balance}
+.brush{display:inline-block;margin:4px 0 16px}
+.brush span{display:inline-block;font-family:var(--label);font-style:italic;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--red-hot);padding:5px 20px 6px;transform:rotate(-1.5deg);clip-path:polygon(2% 12%,12% 0,30% 8%,52% 0,74% 7%,97% 2%,100% 38%,96% 62%,100% 92%,80% 100%,58% 93%,34% 100%,14% 94%,0 100%,3% 60%,0 34%)}
+p{margin:0 0 12px}
+.muted{color:var(--muted);font-size:.95rem}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0 14px}
+.stamp{aspect-ratio:1;border-radius:50%;border:3px dashed var(--line);display:grid;place-items:center;font-family:var(--display);font-size:1.15rem;color:var(--line);position:relative}
+.stamp.on{border:3px solid var(--red-hot);background:var(--red-hot);color:#fff;transform:rotate(-8deg)}
+.stamp.on::after{content:"★";position:absolute;font-size:.9rem;top:6%;right:12%;color:#ffd27a}
+.stamp.gift{border-color:var(--gold);color:var(--gold)}
+.stamp.gift.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.stamp.new{animation:press .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes press{0%{transform:scale(1.8) rotate(-30deg);opacity:0}100%{transform:rotate(-8deg);opacity:1}}
+.count{font-family:var(--display);font-size:2rem;line-height:1;margin-bottom:4px}
+.count small{font-family:var(--label);font-weight:600;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.reward{background:var(--gold);color:var(--ink);border-radius:12px;padding:12px 14px;font-family:var(--label);font-weight:600;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;margin:6px 0 14px}
+.reward[hidden]{display:none}
+.qr{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;display:inline-block;margin:6px 0 6px}
+.qr img,.qr svg{display:block;width:210px;height:210px}
+.cardno{font-family:var(--label);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-size:.95rem}
+label{display:block;text-align:left;font-family:var(--label);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:8px 0 4px}
+input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.btn{display:block;width:100%;margin-top:14px;font-family:var(--label);font-weight:600;font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--red-hot);border:0;border-radius:999px;padding:13px 20px;cursor:pointer;box-shadow:0 5px 0 #7d1512}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--ink);box-shadow:none;font-size:1rem;padding:10px 16px}
+.row{display:flex;gap:10px}
+.row .btn{margin-top:10px}
+.err{color:var(--red);font-weight:600;min-height:1.2em;margin:10px 0 0}
+.err:empty{display:none}
+.tips{max-width:460px;margin:16px auto 0;color:#fff;font-size:.92rem;text-align:center}
+.tips p{margin:0 0 8px}
+.tips a{color:#fff}
+.view[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.stamp.new{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../" data-fr="← Site web" data-it="← Sito web">← Website</a>
+  <div class="lang" role="group" aria-label="Sprache / Langue / Lingua">
+    <button type="button" id="lang-de" aria-pressed="true">DE</button><button type="button" id="lang-fr" aria-pressed="false">FR</button><button type="button" id="lang-it" aria-pressed="false">IT</button>
+  </div>
+</header>
+<img class="logo" src="../assets/logo.png" alt="Texas Best – Home of Pizza &amp; Paco" width="487" height="151">
+
+<main class="card">
+  <section class="view" id="v-loading"><p class="muted" data-fr="Chargement …" data-it="Caricamento …">Wird geladen …</p></section>
+
+  <section class="view" id="v-new" hidden>
+    <h1 data-fr="Ta carte de fidélité" data-it="La tua carta fedeltà">Deine Stempelkarte</h1>
+    <p class="brush"><span data-fr="Collectionne et savoure" data-it="Raccogli e gusta">Sammeln und geniessen</span></p>
+    <p class="rules"></p>
+    <form id="f-new">
+      <label for="n-name" data-fr="Ton prénom (facultatif)" data-it="Il tuo nome (facoltativo)">Dein Vorname (freiwillig)</label>
+      <input id="n-name" type="text" maxlength="40" autocomplete="given-name">
+      <button class="btn" type="submit" id="n-btn" data-fr="Créer ma carte" data-it="Crea la mia carta">Karte erstellen</button>
+    </form>
+    <p class="err" id="n-err" role="alert"></p>
+    <p class="muted" style="margin-top:14px" data-fr="Gratuit, sans application ni adresse e-mail." data-it="Gratis, senza app e senza e-mail.">Kostenlos, ohne App und ohne E-Mail.</p>
+  </section>
+
+  <section class="view" id="v-card" hidden>
+    <h1 id="c-hello"></h1>
+    <div class="count"><span id="c-count">0</span> <small>/ <span id="c-goal">10</span> <span data-fr="tampons" data-it="timbri">Stempel</span></small></div>
+    <div class="stamps" id="c-stamps" aria-hidden="true"></div>
+    <p class="reward" id="c-reward" hidden data-fr="🎉 Ton paco gratuit t'attend ! Montre le code à la caisse." data-it="🎉 Il tuo paco gratis ti aspetta! Mostra il codice alla cassa.">🎉 Dein Gratis-Paco wartet! Zeig den Code an der Kasse.</p>
+    <p class="muted" id="c-left"></p>
+    <div class="qr" id="c-qr" role="img" aria-label="QR-Code deiner Stempelkarte"></div>
+    <p class="cardno"><span data-fr="N° de carte" data-it="N. carta">Karten-Nr.</span> <span id="c-no"></span></p>
+    <p class="muted" data-fr="Montre ce code à chaque achat : nous le tamponnons." data-it="Mostra questo codice a ogni acquisto: lo timbriamo noi.">Zeig diesen Code bei jedem Einkauf, wir stempeln ihn.</p>
+    <p class="rules muted"></p>
+    <div class="row">
+      <button class="btn ghost" type="button" id="c-refresh" data-fr="Actualiser" data-it="Aggiorna">Aktualisieren</button>
+      <button class="btn ghost" type="button" id="c-link" data-fr="Copier le lien" data-it="Copia il link">Link kopieren</button>
+    </div>
+    <p class="err" id="c-err" role="alert"></p>
+    <p class="muted" id="c-copied" hidden data-fr="Lien copié. Garde-le pour toi : il ouvre ta carte sur un autre téléphone." data-it="Link copiato. Tienilo per te: apre la tua carta su un altro telefono.">Link kopiert. Behalte ihn für dich: Damit öffnest du deine Karte auf einem anderen Handy.</p>
+  </section>
+
+  <section class="view" id="v-gone" hidden>
+    <h1 data-fr="Carte introuvable" data-it="Carta non trovata">Karte nicht gefunden</h1>
+    <p data-fr="Cette carte n'existe plus. Crée simplement une nouvelle carte." data-it="Questa carta non esiste più. Creane semplicemente una nuova.">Diese Karte gibt es nicht mehr. Erstell einfach eine neue.</p>
+    <button class="btn" type="button" id="g-new" data-fr="Nouvelle carte" data-it="Nuova carta">Neue Karte</button>
+  </section>
+</main>
+
+<div class="tips">
+  <p data-fr="Astuce : ajoute cette page à l'écran d'accueil pour avoir ta carte toujours sous la main." data-it="Consiglio: aggiungi questa pagina alla schermata Home per avere sempre la carta a portata di mano.">Tipp: Füg diese Seite zum Home-Bildschirm hinzu, dann hast du die Karte immer dabei.</p>
+  <p data-fr="Ta carte est enregistrée sur ce téléphone. Ne supprime pas les données du navigateur, ou garde le lien de ta carte." data-it="La tua carta è salvata su questo telefono. Non cancellare i dati del browser, oppure conserva il link della carta.">Deine Karte ist auf diesem Handy gespeichert. Lösch die Browserdaten nicht, oder heb den Link zu deiner Karte auf.</p>
+</div>
+
+<script src="../lib/qrcode.js"></script>
+<script src="../lib/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+  var C = window.TB_CONFIG, $ = function (id) { return document.getElementById(id); };
+  var KEY = 'tb-card', lang = 'de', card = null, cardId = null, lastStamps = null, timer = null;
+  var T = {
+    de: { hello: function (n) { return n ? 'Hallo ' + n + '!' : 'Deine Stempelkarte'; }, left: function (k) { return k === 1 ? 'Noch 1 Stempel bis zum Gratis-Paco.' : 'Noch ' + k + ' Stempel bis zum Gratis-Paco.'; }, net: 'Keine Verbindung. Bitte später nochmals versuchen.', copyFail: 'Kopieren ging nicht. Link: ' },
+    fr: { hello: function (n) { return n ? 'Salut ' + n + ' !' : 'Ta carte de fidélité'; }, left: function (k) { return k === 1 ? 'Encore 1 tampon avant ton paco gratuit.' : 'Encore ' + k + ' tampons avant ton paco gratuit.'; }, net: 'Pas de connexion. Réessaie plus tard.', copyFail: 'Copie impossible. Lien : ' },
+    it: { hello: function (n) { return n ? 'Ciao ' + n + '!' : 'La tua carta fedeltà'; }, left: function (k) { return k === 1 ? 'Ancora 1 timbro per il paco gratis.' : 'Ancora ' + k + ' timbri per il paco gratis.'; }, net: 'Nessuna connessione. Riprova più tardi.', copyFail: 'Impossibile copiare. Link: ' }
+  };
+  var db = window.supabase.createClient(C.supabaseUrl, C.supabaseKey, { auth: { persistSession: false } });
+  var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  /* Sprache */
+  var nodes = document.querySelectorAll('[data-fr],[data-it]');
+  nodes.forEach(function (n) { n.setAttribute('data-de', n.textContent); });
+  function setLang(l) {
+    lang = l;
+    nodes.forEach(function (n) { n.textContent = n.getAttribute('data-' + l) || n.getAttribute('data-de'); });
+    document.querySelectorAll('.rules').forEach(function (n) { n.textContent = C.rules[l]; });
+    document.documentElement.lang = l;
+    ['de', 'fr', 'it'].forEach(function (x) { $('lang-' + x).setAttribute('aria-pressed', String(x === l)); });
+    try { localStorage.setItem('tb-lang', l); } catch (e) {}
+    if (card) draw(false);
+  }
+  ['de', 'fr', 'it'].forEach(function (x) { $('lang-' + x).addEventListener('click', function () { setLang(x); }); });
+
+  function show(id) { ['v-loading', 'v-new', 'v-card', 'v-gone'].forEach(function (v) { $(v).hidden = v !== id; }); }
+  function store(id) { try { if (id) localStorage.setItem(KEY, id); else localStorage.removeItem(KEY); } catch (e) {} }
+
+  /* Karte zeichnen */
+  function draw(animate) {
+    var goal = card.goal || C.goal, n = Math.min(card.stamps, goal);
+    $('c-hello').textContent = T[lang].hello(card.name);
+    $('c-count').textContent = n; $('c-goal').textContent = goal;
+    var box = $('c-stamps'); box.textContent = '';
+    for (var i = 0; i < goal; i++) {
+      var s = document.createElement('span');
+      s.className = 'stamp' + (i < n ? ' on' : '') + (i === goal - 1 ? ' gift' : '') + (animate && lastStamps !== null && i >= lastStamps && i < n ? ' new' : '');
+      s.textContent = i === goal - 1 ? '🎁' : String(i + 1);
+      box.appendChild(s);
+    }
+    $('c-reward').hidden = n < goal;
+    $('c-left').textContent = n < goal ? T[lang].left(goal - n) : '';
+    lastStamps = n;
+  }
+  function drawQr() {
+    var qr = qrcode(0, 'M'); qr.addData('TBCARD:' + cardId); qr.make();
+    $('c-qr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+    $('c-no').textContent = cardId.replace(/-/g, '').slice(0, 8).toUpperCase();
+  }
+
+  function load(first) {
+    return db.rpc('get_card', { p_id: cardId }).then(function (r) {
+      if (r.error) throw r.error;
+      var row = (r.data || [])[0];
+      if (!row) { store(null); card = null; show('v-gone'); return; }
+      var changed = !card || card.stamps !== row.stamps;
+      card = row; $('c-err').textContent = '';
+      if (first) { drawQr(); show('v-card'); }
+      if (changed) draw(!first);
+    }).catch(function () { $('c-err').textContent = T[lang].net; if (first) { show('v-card'); drawQr(); } });
+  }
+  function startPolling() {
+    clearInterval(timer);
+    timer = setInterval(function () { if (document.visibilityState === 'visible' && cardId) load(false); }, 10000);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && cardId) load(false); });
+
+  /* Neue Karte */
+  $('f-new').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    $('n-btn').disabled = true; $('n-err').textContent = '';
+    db.rpc('create_card', { p_name: $('n-name').value.trim() || null }).then(function (r) {
+      if (r.error || !r.data) throw r.error || new Error('no id');
+      cardId = r.data; store(cardId); card = null; lastStamps = null;
+      return load(true).then(startPolling);
+    }).catch(function () { $('n-err').textContent = T[lang].net; }).then(function () { $('n-btn').disabled = false; });
+  });
+  $('g-new').addEventListener('click', function () { cardId = null; show('v-new'); });
+  $('c-refresh').addEventListener('click', function () { load(false); });
+  $('c-link').addEventListener('click', function () {
+    var url = location.origin + location.pathname + '#card=' + cardId;
+    function ok() { $('c-copied').hidden = false; }
+    try { navigator.clipboard.writeText(url).then(ok, function () { $('c-err').textContent = T[lang].copyFail + url; }); }
+    catch (e) { $('c-err').textContent = T[lang].copyFail + url; }
+  });
+
+  /* Start: Karte aus Link übernehmen, sonst aus dem Speicher */
+  var m = location.hash.match(/card=([0-9a-f-]{36})/i);
+  if (m && UUID.test(m[1])) { store(m[1]); history.replaceState(null, '', location.pathname); }
+  try { cardId = localStorage.getItem(KEY); } catch (e) { cardId = null; }
+  if (cardId && !UUID.test(cardId)) cardId = null;
+  var saved = null; try { saved = localStorage.getItem('tb-lang'); } catch (e) {}
+  setLang(saved === 'fr' || saved === 'it' ? saved : 'de');
+  if (cardId) load(true).then(startPolling); else show('v-new');
+})();
+</script>
+</body>
+</html>
