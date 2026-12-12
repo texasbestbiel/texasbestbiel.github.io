@@ -142,7 +142,7 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
       <div class="row"><button class="btn" type="button" id="k-yes">Ja</button><button class="btn ghost" type="button" id="k-no">Nein</button></div>
     </div>
   </section>
-  <p class="small" style="color:#c9cede;text-align:center;max-width:520px;margin:0 auto">Regel: 1 Stempel pro gekauftem Burrito. Bei 10 Stempeln gibt es 1 Burrito M gratis. Dieselbe Karte kann frühestens nach 2 Minuten wieder gestempelt werden, darum bei mehreren Burritos die Anzahl wählen. Freunde werben: Wird ein geworbener Freund zum ersten Mal gestempelt, bekommt die empfehlende Karte automatisch 1 Bonus-Stempel (max. 5 pro Monat).</p>
+  <p class="small" style="color:#c9cede;text-align:center;max-width:520px;margin:0 auto">Regel: 1 Stempel pro gekauftem Burrito. Bei 10 Stempeln gibt es 1 Burrito M gratis. Dieselbe Karte kann frühestens nach 2 Minuten wieder gestempelt werden, darum bei mehreren Burritos die Anzahl wählen. Freunde werben: Wird ein geworbener Freund zum ersten Mal gestempelt, bekommt die empfehlende Karte automatisch 1 Bonus-Stempel (max. 3 pro Monat).</p>
 </div>
 
 <script src="../lib/jsQR.js"></script>
@@ -227,7 +227,7 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
       var r = (d || [])[0] || {};
       current.stamps = r.stamps; current.rewards_redeemed = r.rewards_redeemed;
       if (name === 'add_stamp') current.last_stamp_at = new Date().toISOString();
-      showCard(current); $('k-ok').textContent = okText(r) + (r.referral_counted ? (r.referral_bonus ? ' Empfehlung gezählt: Wer diesem Gast den Link geschickt hat, bekommt automatisch 1 Bonus-Stempel.' : ' Empfehlung gezählt. Der Einladende hat diesen Monat schon 5 Bonus-Stempel, darum gibt es diesmal keinen.') : ''); stats();
+      showCard(current); $('k-ok').textContent = okText(r) + (r.referral_counted ? (r.referral_bonus ? ' Empfehlung gezählt: Wer diesem Gast den Link geschickt hat, bekommt automatisch 1 Bonus-Stempel.' : ' Empfehlung gezählt. Der Einladende hat diesen Monat schon 3 Bonus-Stempel, darum gibt es diesmal keinen.') : ''); stats();
       if (navigator.vibrate) try { navigator.vibrate(80); } catch (e) {}
     }).catch(function (e) { $('k-err').textContent = errText(e); })
       .then(function () { ['k-stamp', 'k-redeem', 'k-undo'].forEach(function (b) { $(b).disabled = false; }); });

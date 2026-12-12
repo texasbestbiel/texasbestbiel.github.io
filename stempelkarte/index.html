@@ -196,7 +196,7 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
     $('c-reward').hidden = n < goal;
     $('c-left').textContent = n < goal ? T[lang].left(goal - n) : '';
     lastStamps = n;
-    var cap = card.bonus_cap || 5, month = Math.min(card.bonus_month || 0, cap), total = card.friends || 0, fd = $('f-dots'); fd.textContent = '';
+    var cap = card.bonus_cap || 3, month = Math.min(card.bonus_month || 0, cap), total = card.friends || 0, fd = $('f-dots'); fd.textContent = '';
     for (var j = 0; j < cap; j++) { var f = document.createElement('i'); f.className = j < month ? 'on' : ''; f.textContent = j < month ? '✓' : '🙂'; fd.appendChild(f); }
     $('f-rule').textContent = T[lang].frule(cap);
     $('f-status').textContent = T[lang].fstat(month, cap, total);
