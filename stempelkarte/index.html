@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Texas Best Stempelkarte</title>
-<meta name="description" content="Die digitale Stempelkarte von Texas Best in Biel/Bienne. Stempel sammeln, Paco gratis.">
+<meta name="description" content="Die digitale Stempelkarte von Texas Best in Biel/Bienne. 10 Stempel = 2 Pacos Mexicana oder 1 Burrito M gratis.">
 <meta name="theme-color" content="#a41c18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Texas Best">
@@ -91,7 +91,7 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
   <section class="view" id="v-new" hidden>
     <h1 data-fr="Ta carte de fidélité" data-it="La tua carta fedeltà">Deine Stempelkarte</h1>
     <p class="brush"><span data-fr="Collectionne et savoure" data-it="Raccogli e gusta">Sammeln und geniessen</span></p>
-    <p class="invite" id="n-invite" hidden data-fr="👋 Un ami t'a invité ! Crée ta carte : à ton premier achat, il reçoit un point pour son tampon bonus." data-it="👋 Un amico ti ha invitato! Crea la tua carta: al tuo primo acquisto lui riceve un punto per il suo timbro bonus.">👋 Ein Freund hat dich eingeladen! Erstell deine Karte: Bei deinem ersten Einkauf bekommt er einen Punkt für seinen Bonus-Stempel.</p>
+    <p class="invite" id="n-invite" hidden data-fr="👋 Un ami t'a invité ! Crée ta carte : à ton premier achat, il reçoit un tampon bonus." data-it="👋 Un amico ti ha invitato! Crea la tua carta: al tuo primo acquisto lui riceve un timbro bonus.">👋 Ein Freund hat dich eingeladen! Erstell deine Karte: Bei deinem ersten Einkauf bekommt er einen Bonus-Stempel.</p>
     <p class="rules"></p>
     <form id="f-new">
       <label for="n-name" data-fr="Ton prénom (facultatif)" data-it="Il tuo nome (facoltativo)">Dein Vorname (freiwillig)</label>
@@ -106,7 +106,7 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
     <h1 id="c-hello"></h1>
     <div class="count"><span id="c-count">0</span> <small>/ <span id="c-goal">10</span> <span data-fr="tampons" data-it="timbri">Stempel</span></small></div>
     <div class="stamps" id="c-stamps" aria-hidden="true"></div>
-    <p class="reward" id="c-reward" hidden data-fr="🎉 Ton paco gratuit t'attend ! Montre le code à la caisse." data-it="🎉 Il tuo paco gratis ti aspetta! Mostra il codice alla cassa.">🎉 Dein Gratis-Paco wartet! Zeig den Code an der Kasse.</p>
+    <p class="reward" id="c-reward" hidden data-fr="🎉 Ta récompense t'attend : 2 pacos Mexicana ou 1 burrito M ! Montre le code à la caisse." data-it="🎉 Il tuo premio ti aspetta: 2 pacos Mexicana o 1 burrito M! Mostra il codice alla cassa.">🎉 Deine Belohnung wartet: 2 Pacos Mexicana oder 1 Burrito M! Zeig den Code an der Kasse.</p>
     <p class="muted" id="c-left"></p>
     <div class="qr" id="c-qr" role="img" aria-label="QR-Code deiner Stempelkarte"></div>
     <p class="cardno"><span data-fr="N° de carte" data-it="N. carta">Karten-Nr.</span> <span id="c-no"></span></p>
@@ -148,18 +148,18 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
   var C = window.TB_CONFIG, $ = function (id) { return document.getElementById(id); };
   var KEY = 'tb-card', lang = 'de', card = null, cardId = null, lastStamps = null, timer = null;
   var T = {
-    de: { hello: function (n) { return n ? 'Hallo ' + n + '!' : 'Deine Stempelkarte'; }, left: function (k) { return k === 1 ? 'Noch 1 Stempel bis zum Gratis-Paco.' : 'Noch ' + k + ' Stempel bis zum Gratis-Paco.'; }, net: 'Keine Verbindung. Bitte später nochmals versuchen.', copyFail: 'Kopieren ging nicht. Link: ',
-          frule: function (k) { return 'Für je ' + k + ' Freunde, die mit deinem Link eine Karte holen und bei uns einkaufen, bekommst du 1 Bonus-Stempel.'; },
-          fstat: function (have, k, total) { var b = Math.floor(total / k); return (total ? total + (total === 1 ? ' Freund hat' : ' Freunde haben') + ' schon eingekauft' + (b ? ', dafür hast du ' + b + ' Bonus-Stempel bekommen 🎉' : '') + '. ' : '') + 'Noch ' + (k - have) + ' bis zum nächsten Bonus-Stempel.'; },
-          shareText: 'Hol dir die Stempelkarte von Texas Best in Biel: 10 Stempel = 1 Paco gratis 🌮' },
-    fr: { hello: function (n) { return n ? 'Salut ' + n + ' !' : 'Ta carte de fidélité'; }, left: function (k) { return k === 1 ? 'Encore 1 tampon avant ton paco gratuit.' : 'Encore ' + k + ' tampons avant ton paco gratuit.'; }, net: 'Pas de connexion. Réessaie plus tard.', copyFail: 'Copie impossible. Lien : ',
-          frule: function (k) { return 'Pour ' + k + ' amis qui créent une carte avec ton lien et achètent chez nous, tu reçois 1 tampon bonus.'; },
-          fstat: function (have, k, total) { var b = Math.floor(total / k); return (total ? total + (total === 1 ? ' ami a' : ' amis ont') + ' déjà acheté' + (b ? ', tu as reçu ' + b + ' tampon(s) bonus 🎉' : '') + '. ' : '') + 'Encore ' + (k - have) + ' avant le prochain tampon bonus.'; },
-          shareText: 'Prends la carte de fidélité de Texas Best à Bienne : 10 tampons = 1 paco offert 🌮' },
-    it: { hello: function (n) { return n ? 'Ciao ' + n + '!' : 'La tua carta fedeltà'; }, left: function (k) { return k === 1 ? 'Ancora 1 timbro per il paco gratis.' : 'Ancora ' + k + ' timbri per il paco gratis.'; }, net: 'Nessuna connessione. Riprova più tardi.', copyFail: 'Impossibile copiare. Link: ',
-          frule: function (k) { return 'Per ogni ' + k + ' amici che creano una carta con il tuo link e comprano da noi, ricevi 1 timbro bonus.'; },
-          fstat: function (have, k, total) { var b = Math.floor(total / k); return (total ? total + (total === 1 ? ' amico ha' : ' amici hanno') + ' già acquistato' + (b ? ', hai ricevuto ' + b + ' timbro/i bonus 🎉' : '') + '. ' : '') + 'Ancora ' + (k - have) + ' per il prossimo timbro bonus.'; },
-          shareText: 'Prendi la carta fedeltà di Texas Best a Bienne: 10 timbri = 1 paco gratis 🌮' }
+    de: { hello: function (n) { return n ? 'Hallo ' + n + '!' : 'Deine Stempelkarte'; }, left: function (k) { return k === 1 ? 'Noch 1 Stempel bis zur Belohnung.' : 'Noch ' + k + ' Stempel bis zur Belohnung.'; }, net: 'Keine Verbindung. Bitte später nochmals versuchen.', copyFail: 'Kopieren ging nicht. Link: ',
+          frule: function (cap) { return 'Für jeden Freund, der mit deinem Link eine Karte holt und zum ersten Mal bei uns einkauft, bekommst du 1 Bonus-Stempel (max. ' + cap + ' pro Monat).'; },
+          fstat: function (month, cap, total) { return (total ? total + (total === 1 ? ' Freund hat' : ' Freunde haben') + ' schon eingekauft. ' : '') + 'Diesen Monat: ' + month + ' von ' + cap + ' Bonus-Stempeln.'; },
+          shareText: 'Hol dir die Stempelkarte von Texas Best in Biel: 10 Stempel = 2 Pacos oder 1 Burrito M gratis 🌮' },
+    fr: { hello: function (n) { return n ? 'Salut ' + n + ' !' : 'Ta carte de fidélité'; }, left: function (k) { return k === 1 ? 'Encore 1 tampon avant ta récompense.' : 'Encore ' + k + ' tampons avant ta récompense.'; }, net: 'Pas de connexion. Réessaie plus tard.', copyFail: 'Copie impossible. Lien : ',
+          frule: function (cap) { return 'Pour chaque ami qui crée une carte avec ton lien et achète chez nous pour la première fois, tu reçois 1 tampon bonus (max. ' + cap + ' par mois).'; },
+          fstat: function (month, cap, total) { return (total ? total + (total === 1 ? ' ami a' : ' amis ont') + ' déjà acheté. ' : '') + 'Ce mois-ci : ' + month + ' sur ' + cap + ' tampons bonus.'; },
+          shareText: 'Prends la carte de fidélité de Texas Best à Bienne : 10 tampons = 2 pacos ou 1 burrito M offerts 🌮' },
+    it: { hello: function (n) { return n ? 'Ciao ' + n + '!' : 'La tua carta fedeltà'; }, left: function (k) { return k === 1 ? 'Ancora 1 timbro per il premio.' : 'Ancora ' + k + ' timbri per il premio.'; }, net: 'Nessuna connessione. Riprova più tardi.', copyFail: 'Impossibile copiare. Link: ',
+          frule: function (cap) { return 'Per ogni amico che crea una carta con il tuo link e compra da noi per la prima volta, ricevi 1 timbro bonus (max. ' + cap + ' al mese).'; },
+          fstat: function (month, cap, total) { return (total ? total + (total === 1 ? ' amico ha' : ' amici hanno') + ' già acquistato. ' : '') + 'Questo mese: ' + month + ' di ' + cap + ' timbri bonus.'; },
+          shareText: 'Prendi la carta fedeltà di Texas Best a Bienne: 10 timbri = 2 pacos o 1 burrito M gratis 🌮' }
   };
   var db = window.supabase.createClient(C.supabaseUrl, C.supabaseKey, { auth: { persistSession: false } });
   var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -196,10 +196,10 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
     $('c-reward').hidden = n < goal;
     $('c-left').textContent = n < goal ? T[lang].left(goal - n) : '';
     lastStamps = n;
-    var k = card.friends_per_stamp || 3, total = card.friends || 0, have = total % k, fd = $('f-dots'); fd.textContent = '';
-    for (var j = 0; j < k; j++) { var f = document.createElement('i'); f.className = j < have ? 'on' : ''; f.textContent = j < have ? '✓' : '🙂'; fd.appendChild(f); }
-    $('f-rule').textContent = T[lang].frule(k);
-    $('f-status').textContent = T[lang].fstat(have, k, total);
+    var cap = card.bonus_cap || 5, month = Math.min(card.bonus_month || 0, cap), total = card.friends || 0, fd = $('f-dots'); fd.textContent = '';
+    for (var j = 0; j < cap; j++) { var f = document.createElement('i'); f.className = j < month ? 'on' : ''; f.textContent = j < month ? '✓' : '🙂'; fd.appendChild(f); }
+    $('f-rule').textContent = T[lang].frule(cap);
+    $('f-status').textContent = T[lang].fstat(month, cap, total);
   }
   function drawQr() {
     var qr = qrcode(0, 'M'); qr.addData('TBCARD:' + cardId); qr.make();
