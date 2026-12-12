@@ -39,10 +39,9 @@ p{margin:0 0 12px}
 .muted{color:var(--muted);font-size:.95rem}
 .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0 14px}
 .stamp{aspect-ratio:1;border-radius:50%;border:3px dashed var(--line);display:grid;place-items:center;font-family:var(--display);font-size:1.15rem;color:var(--line);position:relative}
-.stamp.on{border:3px solid var(--red-hot);background:var(--red-hot);color:#fff;transform:rotate(-8deg)}
-.stamp.on::after{content:"★";position:absolute;font-size:.9rem;top:6%;right:12%;color:#ffd27a}
+.stamp.on{border:3px solid var(--red);background:var(--red) url(../assets/logo.png) center/88% auto no-repeat;color:transparent;transform:rotate(-12deg);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .stamp.gift{border-color:var(--gold);color:var(--gold)}
-.stamp.gift.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.stamp.gift.on{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:rotate(-8deg)}
 .stamp.new{animation:press .55s cubic-bezier(.2,1.6,.4,1)}
 @keyframes press{0%{transform:scale(1.8) rotate(-30deg);opacity:0}100%{transform:rotate(-8deg);opacity:1}}
 .count{font-family:var(--display);font-size:2rem;line-height:1;margin-bottom:4px}
