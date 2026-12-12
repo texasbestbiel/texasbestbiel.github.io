@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#a41c18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Texas Best">
-<link rel="apple-touch-icon" href="../assets/logo.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;1,700&display=swap" rel="stylesheet">
@@ -64,6 +65,15 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
 .tips p{margin:0 0 8px}
 .tips a{color:#fff}
 .view[hidden]{display:none}
+.btn.home{background:var(--ink);box-shadow:0 5px 0 #0c1020}
+.btn.home[hidden]{display:none}
+.sheet{position:fixed;inset:0;background:rgba(10,14,28,.6);display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:20}
+.sheet[hidden]{display:none}
+.sheet .box{background:var(--screen);border-radius:18px;max-width:460px;width:100%;padding:20px 18px;text-align:left}
+.sheet h2{font-family:var(--display);font-weight:400;font-size:1.6rem;text-transform:uppercase;margin:0 0 10px}
+.sheet ol{margin:0 0 6px;padding-left:1.3em}
+.sheet li{margin:8px 0}
+.ios-share{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.25em}
 .invite{background:#fff3e6;border:2px solid var(--gold);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:500}
 .invite[hidden]{display:none}
 .friends{border-top:3px solid var(--ink);margin-top:18px;padding-top:16px}
@@ -111,6 +121,7 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
     <p class="cardno"><span data-fr="N° de carte" data-it="N. carta">Karten-Nr.</span> <span id="c-no"></span></p>
     <p class="muted" data-fr="Montre ce code à chaque achat : nous le tamponnons." data-it="Mostra questo codice a ogni acquisto: lo timbriamo noi.">Zeig diesen Code bei jedem Einkauf, wir stempeln ihn.</p>
     <p class="rules muted"></p>
+    <button class="btn home" type="button" id="c-home" hidden data-fr="📲 Ajouter à l'écran d'accueil" data-it="📲 Aggiungi alla schermata Home">📲 Zum Home-Bildschirm</button>
     <div class="row">
       <button class="btn ghost" type="button" id="c-refresh" data-fr="Actualiser" data-it="Aggiorna">Aktualisieren</button>
       <button class="btn ghost" type="button" id="c-link" data-fr="Sauvegarder" data-it="Salva carta">Karte sichern</button>
@@ -137,6 +148,23 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
 <div class="tips">
   <p data-fr="Astuce : ajoute cette page à l'écran d'accueil pour avoir ta carte toujours sous la main." data-it="Consiglio: aggiungi questa pagina alla schermata Home per avere sempre la carta a portata di mano.">Tipp: Füg diese Seite zum Home-Bildschirm hinzu, dann hast du die Karte immer dabei.</p>
   <p data-fr="Ta carte est enregistrée sur ce téléphone. Ne supprime pas les données du navigateur, ou garde le lien de ta carte." data-it="La tua carta è salvata su questo telefono. Non cancellare i dati del browser, oppure conserva il link della carta.">Deine Karte ist auf diesem Handy gespeichert. Lösch die Browserdaten nicht, oder heb den Link zu deiner Karte auf.</p>
+</div>
+
+<div class="sheet" id="home-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="hs-title">
+  <div class="box">
+    <h2 id="hs-title" data-fr="Sur l'écran d'accueil" data-it="Nella schermata Home">Auf den Home-Bildschirm</h2>
+    <ol id="hs-ios">
+      <li data-fr="Touche en bas (ou en haut) sur le symbole Partager : un carré avec une flèche vers le haut." data-it="Tocca in basso (o in alto) il simbolo Condividi: un quadrato con una freccia verso l'alto.">Tippe unten (oder oben) auf das Teilen-Symbol: ein Quadrat mit Pfeil nach oben.</li>
+      <li data-fr="Fais défiler et choisis « Sur l'écran d'accueil »." data-it="Scorri e scegli «Aggiungi alla schermata Home».">Scroll nach unten und wähle „Zum Home-Bildschirm“.</li>
+      <li data-fr="Touche « Ajouter ». Ta carte s'ouvre maintenant comme une app." data-it="Tocca «Aggiungi». La tua carta si apre ora come un'app.">Tippe auf „Hinzufügen“. Deine Karte öffnet sich jetzt wie eine App.</li>
+    </ol>
+    <p class="muted" id="hs-ios-note" data-fr="Fonctionne dans Safari. Si tu as ouvert la page depuis Instagram ou WhatsApp, ouvre-la d'abord dans Safari (menu ⋯)." data-it="Funziona in Safari. Se hai aperto la pagina da Instagram o WhatsApp, aprila prima in Safari (menu ⋯).">Klappt in Safari. Hast du die Seite aus Instagram oder WhatsApp geöffnet, öffne sie zuerst in Safari (Menü ⋯).</p>
+    <ol id="hs-other" hidden>
+      <li data-fr="Ouvre le menu du navigateur (⋮ ou ⋯)." data-it="Apri il menu del browser (⋮ o ⋯).">Öffne das Menü des Browsers (⋮ oder ⋯).</li>
+      <li data-fr="Choisis « Ajouter à l'écran d'accueil » ou « Installer l'application »." data-it="Scegli «Aggiungi a schermata Home» o «Installa app».">Wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.</li>
+    </ol>
+    <button class="btn" type="button" id="hs-close" data-fr="Compris" data-it="Capito">Verstanden</button>
+  </div>
 </div>
 
 <script src="../lib/qrcode.js"></script>
@@ -229,12 +257,12 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
     $('n-btn').disabled = true; $('n-err').textContent = '';
     db.rpc('create_card', { p_name: $('n-name').value.trim() || null, p_ref: refCode }).then(function (r) {
       if (r.error || !r.data) throw r.error || new Error('no id');
-      cardId = r.data; store(cardId); card = null; lastStamps = null;
+      cardId = r.data; store(cardId); keepInUrl(cardId); card = null; lastStamps = null;
       try { localStorage.removeItem('tb-ref'); } catch (e) {}
       return load(true).then(startPolling);
     }).catch(function () { $('n-err').textContent = T[lang].net; }).then(function () { $('n-btn').disabled = false; });
   });
-  $('g-new').addEventListener('click', function () { cardId = null; show('v-new'); });
+  $('g-new').addEventListener('click', function () { cardId = null; keepInUrl(null); show('v-new'); });
   $('c-refresh').addEventListener('click', function () { load(false); });
   $('c-link').addEventListener('click', function () {
     var url = location.origin + location.pathname + '#card=' + cardId;
@@ -263,14 +291,32 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
   } catch (e) { refCode = rm ? rm[1].toUpperCase() : null; }
   $('n-invite').hidden = !refCode;
 
+  /* Zum Home-Bildschirm */
+  var installEvt = null;
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; });
+  window.addEventListener('appinstalled', function () { $('c-home').hidden = true; });
+  $('c-home').hidden = standalone;
+  $('c-home').addEventListener('click', function () {
+    if (installEvt) { installEvt.prompt(); installEvt.userChoice.then(function () { installEvt = null; }); return; }
+    $('hs-ios').hidden = !isIOS; $('hs-ios-note').hidden = !isIOS; $('hs-other').hidden = isIOS; $('home-sheet').hidden = false;
+  });
+  $('hs-close').addEventListener('click', function () { $('home-sheet').hidden = true; });
+  $('home-sheet').addEventListener('click', function (e) { if (e.target === $('home-sheet')) $('home-sheet').hidden = true; });
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {} }
+  /* Die Kartennummer steht in der Adresse, damit die App auf dem Home-Bildschirm dieselbe Karte öffnet
+     (auf dem iPhone hat die App einen eigenen Speicher). */
+  function keepInUrl(id) { try { history.replaceState(null, '', location.pathname + (id ? '?card=' + id : '')); } catch (e) {} }
+
   /* Start: Karte aus Link übernehmen, sonst aus dem Speicher */
-  var m = location.hash.match(/card=([0-9a-f-]{36})/i);
+  var m = location.hash.match(/card=([0-9a-f-]{36})/i) || location.search.match(/[?&]card=([0-9a-f-]{36})/i);
   if (m && UUID.test(m[1])) { store(m[1]); history.replaceState(null, '', location.pathname); }
   try { cardId = localStorage.getItem(KEY); } catch (e) { cardId = null; }
   if (cardId && !UUID.test(cardId)) cardId = null;
   var saved = null; try { saved = localStorage.getItem('tb-lang'); } catch (e) {}
   setLang(saved === 'fr' || saved === 'it' ? saved : 'de');
-  if (cardId) load(true).then(startPolling); else show('v-new');
+  if (cardId) { keepInUrl(cardId); load(true).then(startPolling); } else show('v-new');
 })();
 </script>
 </body>
