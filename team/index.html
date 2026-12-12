@@ -65,6 +65,9 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
 .confirm[hidden],.view[hidden],[hidden]{display:none!important}
 .row{display:flex;gap:10px} .row .btn{margin-top:10px}
 .small{font-size:.92rem;color:var(--muted)}
+.transfer{margin-top:12px;text-align:center}
+.tqr{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px}
+.tqr svg{display:block;width:220px;height:220px}
 .counts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .cnt{font:inherit;font-family:var(--display);font-size:1.6rem;padding:10px 0;border-radius:12px;border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .cnt.on{border-color:var(--green);background:var(--green);color:#fff}
@@ -109,8 +112,8 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
     <button class="btn ghost" type="button" id="scan-stop" hidden>Abbrechen</button>
     <p class="err" id="scan-err" role="alert"></p>
     <form id="f-find" style="margin-top:16px">
-      <label for="find-no">Oder Karten-Nr. eintippen (8 Zeichen)</label>
-      <div class="row"><input id="find-no" type="text" inputmode="text" autocomplete="off" maxlength="12" placeholder="z. B. 1A2B3C4D"><button class="btn ghost" type="submit" style="width:auto;margin-top:0">Suchen</button></div>
+      <label for="find-no">Oder Karten-Nr. oder Vorname eintippen</label>
+      <div class="row"><input id="find-no" type="text" inputmode="text" autocomplete="off" maxlength="40" placeholder="z. B. 1A2B3C4D oder Sarah"><button class="btn ghost" type="submit" style="width:auto;margin-top:0">Suchen</button></div>
     </form>
     <ul class="list" id="find-list"></ul>
     <p class="err" id="find-err" role="alert"></p>
@@ -137,6 +140,11 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
       <button class="btn ghost" type="button" id="k-undo">Letzten Stempel zurücknehmen</button>
       <button class="btn ghost" type="button" id="k-close">Nächste Karte</button>
     </div>
+    <button class="btn ghost" type="button" id="k-transfer" style="margin-top:10px">Karte aufs Handy des Gastes übertragen</button>
+    <div class="transfer" id="k-tbox" hidden>
+      <p class="small">Der Gast scannt diesen Code mit der Handy-Kamera. Dann öffnet sich seine Karte mit allen Stempeln auf seinem Handy. Nur zeigen, wenn du sicher bist, dass es seine Karte ist.</p>
+      <div class="tqr" id="k-tqr"></div>
+    </div>
     <div class="confirm" id="k-confirm" hidden>
       <p id="k-confirm-text"></p>
       <div class="row"><button class="btn" type="button" id="k-yes">Ja</button><button class="btn ghost" type="button" id="k-no">Nein</button></div>
@@ -146,6 +154,7 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
 </div>
 
 <script src="../lib/jsQR.js"></script>
+<script src="../lib/qrcode.js"></script>
 <script src="../lib/supabase.js"></script>
 <script src="../stempelkarte/config.js"></script>
 <script>
@@ -162,7 +171,8 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
     too_soon: 'Diese Karte wurde gerade erst gestempelt. Zweiter Stempel frühestens nach 2 Minuten.',
     not_full: 'Die Karte hat noch keine 10 Stempel.',
     no_stamps: 'Auf der Karte ist kein Stempel zum Zurücknehmen.',
-    prefix_too_short: 'Bitte mindestens 6 Zeichen der Karten-Nr. eingeben.'
+    prefix_too_short: 'Bitte mindestens 6 Zeichen der Karten-Nr. eingeben.',
+    name_too_short: 'Bitte mindestens 2 Buchstaben des Vornamens eingeben.'
   };
   function errText(e) {
     var m = (e && (e.message || e.error_description)) || '';
@@ -198,7 +208,7 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
 
   /* Karte anzeigen */
   function showCard(c) {
-    current = c; $('b-card').hidden = false; $('k-ok').textContent = ''; $('k-err').textContent = ''; $('k-confirm').hidden = true;
+    current = c; $('b-card').hidden = false; $('k-ok').textContent = ''; $('k-err').textContent = ''; $('k-confirm').hidden = true; $('k-tbox').hidden = true;
     var goal = c.goal || C.goal, n = c.stamps, full = n >= goal;
     $('k-who').textContent = (c.name || 'Ohne Namen') + ' · Nr. ' + c.id.replace(/-/g, '').slice(0, 8).toUpperCase();
     $('k-count').textContent = n; $('k-goal').textContent = goal;
@@ -250,6 +260,14 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
   $('k-undo').addEventListener('click', function () {
     ask('Den letzten Stempel dieser Karte zurücknehmen?', function () { act('undo_stamp', function (r) { return '✓ Stempel zurückgenommen (' + r.stamps + '/' + r.goal + ').'; }); });
   });
+  $('k-transfer').addEventListener('click', function () {
+    if (!current) return;
+    if (!$('k-tbox').hidden) { $('k-tbox').hidden = true; return; }
+    var url = new URL('../stempelkarte/?card=' + current.id, location.href).href;
+    var q = qrcode(0, 'M'); q.addData(url); q.make();
+    $('k-tqr').innerHTML = q.createSvgTag({ cellSize: 5, margin: 0, scalable: true });
+    $('k-tbox').hidden = false;
+  });
   $('k-close').addEventListener('click', function () { closeCard(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
   /* Anzahl Burritos */
@@ -264,12 +282,13 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
   /* Suche über Karten-Nr. */
   $('f-find').addEventListener('submit', function (ev) {
     ev.preventDefault(); $('find-err').textContent = ''; $('find-list').textContent = '';
-    rpc('find_card', { p_prefix: $('find-no').value }).then(function (d) {
-      if (!d || !d.length) { $('find-err').textContent = 'Keine Karte mit dieser Nummer gefunden.'; return; }
+    var q = $('find-no').value.trim(), byNo = /^[0-9a-f\s-]{6,}$/i.test(q) && /\d/.test(q);
+    (byNo ? rpc('find_card', { p_prefix: q }) : rpc('find_card_by_name', { p_name: q })).then(function (d) {
+      if (!d || !d.length) { $('find-err').textContent = byNo ? 'Keine Karte mit dieser Nummer gefunden.' : 'Keine Karte mit diesem Namen gefunden.'; return; }
       if (d.length === 1) { showCard(d[0]); return; }
       d.forEach(function (c) {
         var li = document.createElement('li'), b = document.createElement('button');
-        b.type = 'button'; b.textContent = (c.name || 'Ohne Namen') + ' · ' + c.id.replace(/-/g, '').slice(0, 8).toUpperCase() + ' · ' + c.stamps + '/' + c.goal;
+        b.type = 'button'; b.textContent = (c.name || 'Ohne Namen') + ' · ' + c.id.replace(/-/g, '').slice(0, 8).toUpperCase() + ' · ' + c.stamps + '/' + c.goal + ' · seit ' + new Date(c.created_at).toLocaleDateString('de-CH');
         b.addEventListener('click', function () { showCard(c); });
         li.appendChild(b); $('find-list').appendChild(li);
       });
