@@ -65,6 +65,14 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
 .tips p{margin:0 0 8px}
 .tips a{color:#fff}
 .view[hidden]{display:none}
+.invite{background:#fff3e6;border:2px solid var(--gold);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:500}
+.invite[hidden]{display:none}
+.friends{border-top:3px solid var(--ink);margin-top:18px;padding-top:16px}
+.friends h2{font-family:var(--display);font-weight:400;font-size:1.6rem;text-transform:uppercase;margin:0 0 6px}
+.fdots{display:flex;justify-content:center;gap:12px;margin:10px 0 6px}
+.fdots i{width:44px;height:44px;border-radius:50%;border:3px dashed var(--line);display:grid;place-items:center;font-style:normal;font-size:1.3rem}
+.fdots i.on{border:3px solid var(--green);background:var(--green)}
+.btn.share{background:var(--green);box-shadow:0 5px 0 #2a6643}
 @media (prefers-reduced-motion:reduce){.stamp.new{animation:none}}
 </style>
 </head>
@@ -83,6 +91,7 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
   <section class="view" id="v-new" hidden>
     <h1 data-fr="Ta carte de fidélité" data-it="La tua carta fedeltà">Deine Stempelkarte</h1>
     <p class="brush"><span data-fr="Collectionne et savoure" data-it="Raccogli e gusta">Sammeln und geniessen</span></p>
+    <p class="invite" id="n-invite" hidden data-fr="👋 Un ami t'a invité ! Crée ta carte : à ton premier achat, il reçoit un point pour son tampon bonus." data-it="👋 Un amico ti ha invitato! Crea la tua carta: al tuo primo acquisto lui riceve un punto per il suo timbro bonus.">👋 Ein Freund hat dich eingeladen! Erstell deine Karte: Bei deinem ersten Einkauf bekommt er einen Punkt für seinen Bonus-Stempel.</p>
     <p class="rules"></p>
     <form id="f-new">
       <label for="n-name" data-fr="Ton prénom (facultatif)" data-it="Il tuo nome (facoltativo)">Dein Vorname (freiwillig)</label>
@@ -105,7 +114,15 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
     <p class="rules muted"></p>
     <div class="row">
       <button class="btn ghost" type="button" id="c-refresh" data-fr="Actualiser" data-it="Aggiorna">Aktualisieren</button>
-      <button class="btn ghost" type="button" id="c-link" data-fr="Copier le lien" data-it="Copia il link">Link kopieren</button>
+      <button class="btn ghost" type="button" id="c-link" data-fr="Sauvegarder" data-it="Salva carta">Karte sichern</button>
+    </div>
+    <div class="friends">
+      <h2 data-fr="Invite tes amis" data-it="Invita i tuoi amici">Freunde einladen</h2>
+      <p class="muted" id="f-rule"></p>
+      <div class="fdots" id="f-dots" aria-hidden="true"></div>
+      <p id="f-status"></p>
+      <button class="btn share" type="button" id="f-share" data-fr="Envoyer à un ami" data-it="Invia a un amico">An Freunde schicken</button>
+      <p class="muted" id="f-copied" hidden data-fr="Lien d'invitation copié. Envoie-le par WhatsApp ou Instagram." data-it="Link di invito copiato. Invialo via WhatsApp o Instagram.">Einladungslink kopiert. Schick ihn per WhatsApp oder Instagram.</p>
     </div>
     <p class="err" id="c-err" role="alert"></p>
     <p class="muted" id="c-copied" hidden data-fr="Lien copié. Garde-le pour toi : il ouvre ta carte sur un autre téléphone." data-it="Link copiato. Tienilo per te: apre la tua carta su un altro telefono.">Link kopiert. Behalte ihn für dich: Damit öffnest du deine Karte auf einem anderen Handy.</p>
@@ -131,9 +148,18 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
   var C = window.TB_CONFIG, $ = function (id) { return document.getElementById(id); };
   var KEY = 'tb-card', lang = 'de', card = null, cardId = null, lastStamps = null, timer = null;
   var T = {
-    de: { hello: function (n) { return n ? 'Hallo ' + n + '!' : 'Deine Stempelkarte'; }, left: function (k) { return k === 1 ? 'Noch 1 Stempel bis zum Gratis-Paco.' : 'Noch ' + k + ' Stempel bis zum Gratis-Paco.'; }, net: 'Keine Verbindung. Bitte später nochmals versuchen.', copyFail: 'Kopieren ging nicht. Link: ' },
-    fr: { hello: function (n) { return n ? 'Salut ' + n + ' !' : 'Ta carte de fidélité'; }, left: function (k) { return k === 1 ? 'Encore 1 tampon avant ton paco gratuit.' : 'Encore ' + k + ' tampons avant ton paco gratuit.'; }, net: 'Pas de connexion. Réessaie plus tard.', copyFail: 'Copie impossible. Lien : ' },
-    it: { hello: function (n) { return n ? 'Ciao ' + n + '!' : 'La tua carta fedeltà'; }, left: function (k) { return k === 1 ? 'Ancora 1 timbro per il paco gratis.' : 'Ancora ' + k + ' timbri per il paco gratis.'; }, net: 'Nessuna connessione. Riprova più tardi.', copyFail: 'Impossibile copiare. Link: ' }
+    de: { hello: function (n) { return n ? 'Hallo ' + n + '!' : 'Deine Stempelkarte'; }, left: function (k) { return k === 1 ? 'Noch 1 Stempel bis zum Gratis-Paco.' : 'Noch ' + k + ' Stempel bis zum Gratis-Paco.'; }, net: 'Keine Verbindung. Bitte später nochmals versuchen.', copyFail: 'Kopieren ging nicht. Link: ',
+          frule: function (k) { return 'Für je ' + k + ' Freunde, die mit deinem Link eine Karte holen und bei uns einkaufen, bekommst du 1 Bonus-Stempel.'; },
+          fstat: function (have, k, total) { var b = Math.floor(total / k); return (total ? total + (total === 1 ? ' Freund hat' : ' Freunde haben') + ' schon eingekauft' + (b ? ', dafür hast du ' + b + ' Bonus-Stempel bekommen 🎉' : '') + '. ' : '') + 'Noch ' + (k - have) + ' bis zum nächsten Bonus-Stempel.'; },
+          shareText: 'Hol dir die Stempelkarte von Texas Best in Biel: 10 Stempel = 1 Paco gratis 🌮' },
+    fr: { hello: function (n) { return n ? 'Salut ' + n + ' !' : 'Ta carte de fidélité'; }, left: function (k) { return k === 1 ? 'Encore 1 tampon avant ton paco gratuit.' : 'Encore ' + k + ' tampons avant ton paco gratuit.'; }, net: 'Pas de connexion. Réessaie plus tard.', copyFail: 'Copie impossible. Lien : ',
+          frule: function (k) { return 'Pour ' + k + ' amis qui créent une carte avec ton lien et achètent chez nous, tu reçois 1 tampon bonus.'; },
+          fstat: function (have, k, total) { var b = Math.floor(total / k); return (total ? total + (total === 1 ? ' ami a' : ' amis ont') + ' déjà acheté' + (b ? ', tu as reçu ' + b + ' tampon(s) bonus 🎉' : '') + '. ' : '') + 'Encore ' + (k - have) + ' avant le prochain tampon bonus.'; },
+          shareText: 'Prends la carte de fidélité de Texas Best à Bienne : 10 tampons = 1 paco offert 🌮' },
+    it: { hello: function (n) { return n ? 'Ciao ' + n + '!' : 'La tua carta fedeltà'; }, left: function (k) { return k === 1 ? 'Ancora 1 timbro per il paco gratis.' : 'Ancora ' + k + ' timbri per il paco gratis.'; }, net: 'Nessuna connessione. Riprova più tardi.', copyFail: 'Impossibile copiare. Link: ',
+          frule: function (k) { return 'Per ogni ' + k + ' amici che creano una carta con il tuo link e comprano da noi, ricevi 1 timbro bonus.'; },
+          fstat: function (have, k, total) { var b = Math.floor(total / k); return (total ? total + (total === 1 ? ' amico ha' : ' amici hanno') + ' già acquistato' + (b ? ', hai ricevuto ' + b + ' timbro/i bonus 🎉' : '') + '. ' : '') + 'Ancora ' + (k - have) + ' per il prossimo timbro bonus.'; },
+          shareText: 'Prendi la carta fedeltà di Texas Best a Bienne: 10 timbri = 1 paco gratis 🌮' }
   };
   var db = window.supabase.createClient(C.supabaseUrl, C.supabaseKey, { auth: { persistSession: false } });
   var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -170,6 +196,10 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
     $('c-reward').hidden = n < goal;
     $('c-left').textContent = n < goal ? T[lang].left(goal - n) : '';
     lastStamps = n;
+    var k = card.friends_per_stamp || 3, total = card.friends || 0, have = total % k, fd = $('f-dots'); fd.textContent = '';
+    for (var j = 0; j < k; j++) { var f = document.createElement('i'); f.className = j < have ? 'on' : ''; f.textContent = j < have ? '✓' : '🙂'; fd.appendChild(f); }
+    $('f-rule').textContent = T[lang].frule(k);
+    $('f-status').textContent = T[lang].fstat(have, k, total);
   }
   function drawQr() {
     var qr = qrcode(0, 'M'); qr.addData('TBCARD:' + cardId); qr.make();
@@ -182,7 +212,7 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
       if (r.error) throw r.error;
       var row = (r.data || [])[0];
       if (!row) { store(null); card = null; show('v-gone'); return; }
-      var changed = !card || card.stamps !== row.stamps;
+      var changed = !card || card.stamps !== row.stamps || card.friends !== row.friends;
       card = row; $('c-err').textContent = '';
       if (first) { drawQr(); show('v-card'); }
       if (changed) draw(!first);
@@ -198,9 +228,10 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
   $('f-new').addEventListener('submit', function (ev) {
     ev.preventDefault();
     $('n-btn').disabled = true; $('n-err').textContent = '';
-    db.rpc('create_card', { p_name: $('n-name').value.trim() || null }).then(function (r) {
+    db.rpc('create_card', { p_name: $('n-name').value.trim() || null, p_ref: refCode }).then(function (r) {
       if (r.error || !r.data) throw r.error || new Error('no id');
       cardId = r.data; store(cardId); card = null; lastStamps = null;
+      try { localStorage.removeItem('tb-ref'); } catch (e) {}
       return load(true).then(startPolling);
     }).catch(function () { $('n-err').textContent = T[lang].net; }).then(function () { $('n-btn').disabled = false; });
   });
@@ -212,6 +243,26 @@ input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);bor
     try { navigator.clipboard.writeText(url).then(ok, function () { $('c-err').textContent = T[lang].copyFail + url; }); }
     catch (e) { $('c-err').textContent = T[lang].copyFail + url; }
   });
+
+  $('f-share').addEventListener('click', function () {
+    if (!card || !card.ref_code) return;
+    var url = location.origin + location.pathname + '?ref=' + encodeURIComponent(card.ref_code);
+    var data = { title: 'Texas Best Stempelkarte', text: T[lang].shareText, url: url };
+    function copy() {
+      try { navigator.clipboard.writeText(T[lang].shareText + ' ' + url).then(function () { $('f-copied').hidden = false; }, function () { $('c-err').textContent = T[lang].copyFail + url; }); }
+      catch (e) { $('c-err').textContent = T[lang].copyFail + url; }
+    }
+    if (navigator.share) { navigator.share(data).catch(function (e) { if (e && e.name !== 'AbortError') copy(); }); } else copy();
+  });
+
+  /* Empfehlungs-Code aus dem Einladungslink merken */
+  var refCode = null;
+  var rm = location.search.match(/[?&]ref=([A-Za-z0-9]{6,12})/);
+  try {
+    if (rm) { localStorage.setItem('tb-ref', rm[1].toUpperCase()); history.replaceState(null, '', location.pathname + location.hash); }
+    refCode = localStorage.getItem('tb-ref');
+  } catch (e) { refCode = rm ? rm[1].toUpperCase() : null; }
+  $('n-invite').hidden = !refCode;
 
   /* Start: Karte aus Link übernehmen, sonst aus dem Speicher */
   var m = location.hash.match(/card=([0-9a-f-]{36})/i);

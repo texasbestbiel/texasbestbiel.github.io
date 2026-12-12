@@ -133,7 +133,7 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
       <div class="row"><button class="btn" type="button" id="k-yes">Ja</button><button class="btn ghost" type="button" id="k-no">Nein</button></div>
     </div>
   </section>
-  <p class="small" style="color:#c9cede;text-align:center;max-width:520px;margin:0 auto">Regel: 1 Stempel pro Einkauf ab CHF 10. Dieselbe Karte kann frühestens nach 2 Minuten wieder gestempelt werden.</p>
+  <p class="small" style="color:#c9cede;text-align:center;max-width:520px;margin:0 auto">Regel: 1 Stempel pro Einkauf ab CHF 10. Dieselbe Karte kann frühestens nach 2 Minuten wieder gestempelt werden. Freunde werben: Für je 3 geworbene Freunde, die zum ersten Mal gestempelt werden, bekommt die empfehlende Karte automatisch 1 Bonus-Stempel.</p>
 </div>
 
 <script src="../lib/jsQR.js"></script>
@@ -194,7 +194,7 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
     $('k-count').textContent = n; $('k-goal').textContent = goal;
     var dots = $('k-dots'); dots.textContent = '';
     for (var i = 0; i < goal; i++) { var d = document.createElement('i'); d.className = (i < n ? 'on' : '') + (i === goal - 1 ? ' last' : ''); dots.appendChild(d); }
-    $('k-meta').textContent = (c.rewards_redeemed ? c.rewards_redeemed + '× Gratis-Paco eingelöst · ' : '') + (c.last_stamp_at ? 'Letzter Stempel: ' + new Date(c.last_stamp_at).toLocaleString('de-CH', { dateStyle: 'short', timeStyle: 'short' }) : 'Noch kein Stempel');
+    $('k-meta').textContent = (c.referred ? 'Von einem Freund empfohlen · ' : '') + (c.friends ? c.friends + ' Freunde geworben · ' : '') + (c.rewards_redeemed ? c.rewards_redeemed + '× Gratis-Paco eingelöst · ' : '') + (c.last_stamp_at ? 'Letzter Stempel: ' + new Date(c.last_stamp_at).toLocaleString('de-CH', { dateStyle: 'short', timeStyle: 'short' }) : 'Noch kein Stempel');
     $('k-strip').className = 'strip ' + (full ? 'full' : 'go');
     $('k-stamp').hidden = full; $('k-redeem').hidden = !full;
     $('b-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -215,7 +215,7 @@ input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-r
       var r = (d || [])[0] || {};
       current.stamps = r.stamps; current.rewards_redeemed = r.rewards_redeemed;
       if (name === 'add_stamp') current.last_stamp_at = new Date().toISOString();
-      showCard(current); $('k-ok').textContent = okText(r); stats();
+      showCard(current); $('k-ok').textContent = okText(r) + (r.referral_counted ? ' Empfehlung gezählt: Der Freund, der diese Karte geteilt hat, bekommt einen Punkt.' : ''); stats();
       if (navigator.vibrate) try { navigator.vibrate(80); } catch (e) {}
     }).catch(function (e) { $('k-err').textContent = errText(e); })
       .then(function () { ['k-stamp', 'k-redeem', 'k-undo'].forEach(function (b) { $(b).disabled = false; }); });
